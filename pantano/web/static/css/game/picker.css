@@ -1,0 +1,31 @@
+.modes {
+  display: flex; margin-top: clamp(14px,2.8dvh,28px); border-bottom: 2px solid #52546b;
+}
+.modes button {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: .4em;
+  min-height: 46px; font-size: clamp(23px,3.6dvh,32px); color: #d2cbdc;
+}
+.modes button[aria-pressed="true"] { color: var(--gold); box-shadow: 0 3px var(--gold); }
+.modes button:hover { background: #44435c; }
+.modes .icon { width: .85em; }
+fieldset { min-inline-size: 0; margin-top: clamp(16px,3dvh,28px); }
+legend {
+  width: 100%; text-align: left; font-size: 25px; color: #ffebbb; line-height: 1;
+}
+.birds { display: grid; grid-template-columns: repeat(3,1fr); gap: 3%; margin-top: 10px; }
+.bird {
+  display: flex; position: relative; flex-direction: column; align-items: center;
+  justify-content: center; min-width: 0; height: clamp(115px,18dvh,155px);
+  font-size: clamp(23px,3.4dvh,32px); cursor: pointer; line-height: 1; padding-block: 4px 10px;
+  background: #303650; border: 2px solid #535873; border-radius: 5px;
+}
+.bird input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+.bird .portrait { min-height: 0; width: 78%; object-fit: contain; filter: drop-shadow(0 3px #13112855); pointer-events: none; }
+.bird:has(:checked) { background: #57404b; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.check {
+  display: none; position: absolute; right: -4px; top: -5px; z-index: 1;
+  background: var(--gold); border-radius: 3px; width: 24px; height: 24px;
+  color: var(--ink); place-items: center; pointer-events: none;
+}
+.check .icon { width: 17px; height: 17px; }
+.bird:has(:checked) .check { display: grid; }

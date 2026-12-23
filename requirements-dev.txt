@@ -1,0 +1,3 @@
+-r requirements.txt
+-r specify/requirements.txt
+playwright==1.65.2

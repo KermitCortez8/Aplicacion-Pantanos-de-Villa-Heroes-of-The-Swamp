@@ -1,0 +1,69 @@
+{% from 'components/ui.html' import icon, close %}
+<!doctype html>
+<html lang="es">
+<head>
+  {% set title = "Jugar" %}
+  {% include 'components/head.html' %}
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/game/menu.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/game/overlays.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/game/picker.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/game/responsive.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/game/clock.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/game/modes.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/game/skills.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/game/dash.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/game/health.css') }}">
+  <script type="importmap">{{ {'imports': modules} | tojson }}</script>
+</head>
+<body data-state="menu" data-about="{{ 'yes' if about else 'no' }}">
+  {% include 'components/icons.html' %}
+  <picture>
+    <source media="(max-aspect-ratio: 3/4)" srcset="{{ asset('art/pantanos-vertical.png') }}">
+    <img id="landscape" src="{{ asset('art/pantanos.png') }}" alt="" fetchpriority="high">
+  </picture>
+  <div class="lights" aria-hidden="true"></div>
+  <img hidden id="atlas" src="{{ asset('art/aves.png') }}" alt="" fetchpriority="high">
+  {% include 'game/platforms.html' %}
+  {% for sound in ['salto', 'impulso', 'premio', 'golpe', 'agua', 'derrota', 'meta'] %}
+  <span hidden id="{{ sound }}" data-effect="{{ asset('audio/' ~ sound ~ '.wav') }}"></span>
+  {% endfor %}
+  <audio id="music" loop preload="none" src="{{ asset('audio/humedal.mp3') }}"></audio>
+  <canvas id="field" hidden aria-label="Zona de vuelo. Usa las flechas, WASD o arrastra para moverte."></canvas>
+
+  <header>
+    <button id="best" class="box" data-open="scores" title="Ver puntajes">
+      {{ icon('trophy') }}<span>Récord<strong id="record">00:00.00</strong></span>
+    </button>
+    <div class="box" id="clock" hidden>
+      {{ icon('time') }}
+      <span id="time" role="timer" aria-label="Tiempo de juego"></span>
+      <span class="stage">
+        <span id="level" aria-live="polite">Nivel 1</span>
+        <span class="track" aria-hidden="true"><span id="progress"></span></span>
+      </span>
+      <span id="hearts" role="status" aria-live="polite">
+        {% for i in range(rules.platforms.lives) %}
+        <img src="{{ asset('art/vida.svg') }}" alt="">
+        {% endfor %}
+      </span>
+    </div>
+    <div class="actions">
+      <button id="pause" data-action="pause" class="box square" aria-label="Pausar" title="Pausar (Esc)" hidden>{{ icon('pause') }}</button>
+      <button id="sound" data-action="sound" class="box square" aria-label="Sonido" aria-pressed="true" title="Silenciar">{{ icon('sound') }}</button>
+      <button id="screen" data-action="screen" class="box square" aria-label="Pantalla completa" title="Pantalla completa" hidden>{{ icon('expand') }}</button>
+    </div>
+  </header>
+  {% include 'game/menu.html' %}
+  <footer>
+    <a href="{{ landing_url }}">{{ icon('back') }}Inicio</a>
+    <button data-open="guide">{{ icon('book') }}Guía de aves</button>
+  </footer>
+  <div id="ready" hidden role="status"><strong></strong><span>Prepárate para volar</span></div>
+
+  {% include 'game/dialogs.html' %}
+  <p id="notice" role="status" hidden></p>
+  <script type="application/json" id="rules">{{ rules | tojson }}</script>
+  <script type="module" src="{{ asset('js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+:root {
+  --night: #211c36;
+  --ink: #233339;
+  --cream: #fffae8;
+  --gold: #ffdc78;
+  --lagoon: #19645d;
+  --display: Jersey, monospace;
+  font: 17px/1.6 system-ui, sans-serif;
+  background: #faf4df;
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, p, figure, button { margin: 0; padding: 0; }
+a { text-decoration: none; color: inherit; }
+button { border: 0; background: none; color: inherit; cursor: pointer; font: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+img { max-width: 100%; height: auto; display: block; }
+.icon { fill: currentColor; height: 1em; width: 1em; flex: none; shape-rendering: crispEdges; }
+.symbols { position: absolute; }
+.wrap { width: min(88%, 1152px); margin-inline: auto; }
+.skip { position: fixed; top: -100px; left: 10px; z-index: 6; padding: 12px; background: var(--cream); }
+.skip:focus { top: 10px; }
+.site-header { position: absolute; inset: 0 0 auto; z-index: 3; color: var(--cream); }
+.bar, nav, .brand, .guide, .button, .sources, .sources a, .eyebrow,
+.photo-controls, .photo-controls button, .shoreline, .shoreline > *, article a {
+  display: flex; align-items: center;
+}
+.bar, .shoreline { justify-content: space-between; min-height: 84px; }
+.site-header .wrap, .shoreline { width: min(91%, 1500px); }
+.brand, footer { font: 31px/1 var(--display); gap: 13px; }
+.brand, nav, .shoreline { text-shadow: 0 2px 3px #25182f; }
+.sprite { display: block; aspect-ratio: 1; background-size: 300% 200%; background-repeat: no-repeat; }
+.duck { background-position: 50% 0; }
+.pelican { background-position: 100% 0; }
+nav { gap: clamp(22px, 3.1vw, 54px); font: 600 16px/1.25 system-ui,sans-serif; }
+nav a, .shoreline a { padding-block: 12px; }
+.site-header a:hover, footer a:hover, .shoreline a:hover { color: var(--gold); }
+.guide { gap: 10px; }
+.guide .icon, .shoreline .icon { color: var(--gold); font-size: 21px; }
+#nav-toggle { width: 46px; height: 46px; font-size: 25px; }
+footer { background: var(--night); color: var(--cream); font-size: 24px; }

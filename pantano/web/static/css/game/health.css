@@ -1,0 +1,42 @@
+#hearts, .broken-heart { display: none; }
+[data-mode="platforms"] #hearts {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding-left: 12px;
+  border-left: 2px solid #565b79;
+}
+#hearts img { width: 26px; filter: drop-shadow(0 2px #110e22); }
+#hearts .empty { filter: grayscale(1); opacity: .32; }
+#over.defeat .victory { display: none; }
+.defeat .broken-heart { display: block; margin: 0 auto 8px; width: 90px; }
+.defeat h2 { color: #ff9387; font-size: clamp(38px, 8vmin, 56px); }
+.defeat #message { color: #ffdc87; font-size: 24px; }
+.defeat #saved { color: #aceee2; }
+@media (prefers-reduced-motion: no-preference) {
+  #hearts .empty { animation: lose-heart .36s ease-out; }
+  #over.defeat[open] .broken-heart { animation: bump .32s ease-out; }
+}
+@keyframes lose-heart {
+  from { filter: none; transform: scale(1.3); opacity: 1; }
+  45% { filter: brightness(2); transform: translateY(-4px); }
+}
+@media (max-width: 870px) {
+  [data-mode="platforms"] #clock .stage { display: none; }
+  [data-mode="platforms"] #hearts { padding-left: 8px; gap: 3px; }
+  #hearts img { width: 21px; }
+}
+@media (max-width: 420px) {
+  [data-mode="platforms"] #clock .icon { display: none; }
+  #hearts img { width: 18px; }
+}
+@media (max-width: 345px) {
+  [data-mode="platforms"] #hearts { padding-left: 5px; gap: 2px; }
+  #hearts img { width: 15px; }
+}
+@media (max-height: 490px) {
+  .defeat .broken-heart { width: 56px; }
+  .defeat .result { padding-block: 6px; margin-bottom: 8px; }
+  .defeat .result strong { font-size: 42px; }
+  .defeat .primary { margin-top: 12px; }
+}

@@ -1,0 +1,96 @@
+{
+  "birds": [
+    {
+      "name": "Garza",
+      "skill": {"id": "leap", "name": "Doble salto", "key": "Esp", "label": "Salto + dash", "power": 520, "duration": 0.22},
+      "title": "Garza blanca",
+      "fact": "Pliega su largo cuello al volar. Cuando pesca, espera inmóvil y estira el cuello para atrapar a su presa."
+    },
+    {
+      "name": "Pato",
+      "skill": {"id": "dash", "name": "Dash", "key": "X", "label": "Dash · X", "speed": 920, "duration": 0.15, "cooldown": 0.42},
+      "title": "Pato",
+      "fact": "Sus patas palmeadas funcionan como remos. Al acicalarse, distribuye un aceite que ayuda a mantener seco su plumaje."
+    },
+    {
+      "name": "Pelícano",
+      "skill": {"id": "glide", "name": "Planeo", "key": "C", "label": "Planeo · C", "fallSpeed": 85, "duration": 0.9},
+      "title": "Pelícano peruano",
+      "fact": "Con la bolsa de su pico atrapa peces y deja salir el agua antes de tragarlos. Se alimenta sobre todo en el mar."
+    }
+  ],
+  "dash": {"speed": 1050, "duration": 0.16, "buffer": 0.09, "flightCooldown": 1.8, "platformCooldown": 0.55},
+  "shortSide": 600,
+  "birdSize": 88,
+  "birdRadius": 23,
+  "speed": 360,
+  "warning": 0.75,
+  "countdown": 3,
+  "rampSeconds": 100,
+  "spawnInterval": 1.35,
+  "minInterval": 0.72,
+  "maxHazards": 7,
+  "hazardSpeed": 165,
+  "speedGain": 0.45,
+  "speedVariation": 0.18,
+  "hazardSize": 68,
+  "platforms": {
+    "height": 600, "water": 558, "lives": 3, "protection": 1.25, "hitRadius": 39,
+    "speed": 310, "jump": 680, "gravity": 1700,
+    "skillBuffer": 0.09, "grace": 0.10, "buffer": 0.13, "apexSpeed": 85, "apexGravity": 0.68, "ceiling": 78,
+    "trapTime": 0.45, "slowTime": 0.65, "slowFactor": 0.62,
+    "sinkAfter": 1.1, "resurface": 2.4,
+    "levels": [
+      {
+        "name": "La orilla", "intro": "Avanza y salta con Espacio",
+        "feathers": [1,2,5,8,11,14,16,19], "fragile": [6,12,16],
+        "threats": {"bag": [5], "bottle": [13]},
+        "patrols": [3,10,15], "jumpers": [18],
+        "pads": [
+          [0,475,180], [210,398,150], [410,325,145], [603,395,140], [805,390,142],
+          [1002,320,139], [1202,253,134], [1394,320,140], [1576,392,130], [1773,455,138],
+          [1976,380,132], [2174,377,140], [2366,307,130], [2562,375,134], [2760,312,137],
+          [2944,239,158], [3152,309,126], [3360,371,119,24], [3552,418,125], [3766,419,116],
+          [3975,340,121], [4166,261,145]
+        ]
+      },
+      {
+        "name": "El totoral", "intro": "Hay islotes que suben y bajan",
+        "feathers": [1,3,5,8,10,13,16,18,20,23,26], "fragile": [5,9,15,20,26],
+        "threats": {"bag": [2], "net": [8,21], "bottle": [14], "cloud": [18]},
+        "patrols": [3,12,19], "jumpers": [7,16,23],
+        "pads": [
+          [0,460,160], [220,371,122], [404,300,120,22], [595,258,118], [798,273,125],
+          [1000,350,108], [1194,419,113,-22], [1380,360,108], [1582,362,106], [1778,282,108],
+          [1967,344,107,27], [2159,399,115], [2355,455,110], [2558,439,116], [2756,363,106],
+          [2944,302,108,23], [3134,246,110], [3333,263,108], [3527,335,112], [3712,252,148],
+          [3917,334,105], [4120,334,110], [4325,408,105,-26], [4526,349,100], [4738,341,101],
+          [4938,268,105,23], [5138,327,95], [5329,242,137]
+        ]
+      },
+      {
+        "name": "El mirador", "intro": "¡Último tramo! Usa tu habilidad",
+        "feathers": [1,2,5,7,9,12,14,17,20,22,24,27,29,32], "fragile": [4,8,13,19,23,26,30],
+        "threats": {"bag": [4,16], "net": [8,22], "bottle": [12], "cloud": [6,19]},
+        "boss": {"start": 25, "seals": [27,29,32], "jets": [26,28,30,31]},
+        "patrols": [2,10,18,24,31], "jumpers": [5,14,21,28],
+        "pads": [
+          [0,480,156], [230,397,104,20], [424,312,98], [628,321,108], [821,381,109,-27],
+          [1014,435,100], [1218,415,96], [1413,328,96], [1608,263,88,25], [1798,331,92],
+          [1987,409,96], [2194,416,106], [2394,346,91,25], [2583,279,94], [2778,347,99],
+          [2984,336,102], [3179,405,90,-26], [3372,459,101], [3569,398,94], [3774,385,97],
+          [3968,317,100,22], [4159,253,91], [4362,272,99], [4548,217,143], [4746,293,95,21],
+          [4947,364,93], [5161,378,96], [5360,307,94,-23], [5553,251,91], [5774,244,92],
+          [5978,320,89,24], [6177,378,90], [6395,372,92], [6592,279,126]
+        ]
+      }
+    ]
+  },
+  "hazards": [
+    {"id": "llanta", "name": "Llanta", "at": 0, "scale": 1, "speed": 1, "radius": 0.37, "spin": 2},
+    {"id": "bolsa", "name": "Bolsa", "at": 0, "scale": 1, "speed": 0.95, "radius": 0.36, "spin": 0},
+    {"id": "botella", "name": "Botella", "at": 15, "scale": 0.96, "speed": 1.12, "radius": 0.26, "spin": -2.4},
+    {"id": "lata", "name": "Lata", "at": 35, "scale": 0.82, "speed": 1.22, "radius": 0.31, "spin": 3.2},
+    {"id": "bidon", "name": "Bidón", "at": 60, "scale": 1.26, "speed": 0.84, "radius": 0.36, "spin": -0.8}
+  ]
+}

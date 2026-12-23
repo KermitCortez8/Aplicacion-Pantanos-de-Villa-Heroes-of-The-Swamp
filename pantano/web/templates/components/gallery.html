@@ -1,0 +1,19 @@
+<div class="gallery" role="region" aria-label="Fotografías de los Pantanos de Villa" aria-roledescription="carrusel">
+  <div class="photos" aria-live="polite" aria-atomic="true">
+    {% for photo in photos %}
+    <figure>
+      <img src="{{ asset('photos/' ~ photo.file) }}" alt="{{ photo.alt }}"
+           width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy">
+      <figcaption>
+        <a href="{{ photo.source }}">{{ photo.title }}</a> · {{ photo.author }} ·
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  <div class="photo-controls" hidden>
+    <button type="button" aria-label="Foto anterior" data-step="-1">{{ icon('back') }}</button>
+    <span id="position"></span>
+    <button type="button" aria-label="Foto siguiente" data-step="1">{{ icon('forward') }}</button>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+archivo/
+/data/*.txt
+.env
+.env.*
+!.env.example
+.pytest_cache/

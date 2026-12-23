@@ -1,0 +1,39 @@
+body:not([data-mode="platforms"]) .platform-help,
+[data-mode="platforms"] .flight-help, #route, #pad { display: none; }
+[data-mode="platforms"][data-state="playing"] #route {
+  display: flex; position: fixed; top: calc(var(--edge) + clamp(58px, 8vmin, 72px));
+  left: 50%; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+  padding: 3px 13px 14px; font-size: clamp(20px, 3vmin, 28px); --step: 2px; z-index: 1;
+}
+body #ready span {
+  font-size: clamp(20px, 5.5vw, 38px); text-align: center; white-space: normal; width: 92vw;
+}
+#trail { position: absolute; width: 92%; height: 8px; bottom: 5px; left: 4%; }
+#direction { width: .82em; fill: #ffda55; }
+#direction.back { transform: scaleX(-1); }
+#tip {
+  position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  font-size: .92em; background: #29213de8; color: #fff5c1;
+  border: 2px solid #916674; border-radius: 6px; padding: .05em .58em .14em;
+}
+#tip { max-width: 91vw; width: max-content; white-space: normal; text-align: center; }
+#tip.warning { border-color: #ff9058; color: #ffd69a; }
+#tip:empty { display: none; }
+#route img { width: 1em; margin-left: .25em; }
+#feathers { color: var(--gold); }
+@media (any-pointer: coarse), (max-width: 700px) {
+  [data-mode="platforms"][data-state="playing"] #pad {
+    position: fixed; display: flex; gap: clamp(12px, 3.7vw, 18px); z-index: 1;
+    bottom: max(17px, env(safe-area-inset-bottom)); left: 4%; right: 4%;
+    pointer-events: none;
+  }
+  #pad button {
+    pointer-events: auto; touch-action: none; width: clamp(46px, 14vw, 82px);
+    height: clamp(45px, 9dvh, 68px); min-height: 0; font-size: 26px;
+    padding-bottom: 4px; font-family: Jersey, sans-serif;
+  }
+  #pad .primary { width: clamp(79px, 23vw, 142px); font-size: clamp(21px, 6vw, 27px); }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  [data-mode="platforms"][data-state="playing"] #route { top: 63px; font-size: 17px; }
+}

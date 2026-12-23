@@ -1,0 +1,28 @@
+<section class="wrap steps" id="como-jugar" aria-labelledby="how-title">
+  <p class="eyebrow">{{ icon('pad') }}Dos modos de juego</p>
+  <h2 id="how-title">Cómo jugar</h2>
+  <div class="modes">
+    <article>
+      <div class="scene flight" aria-hidden="true">
+        <span class="sprite duck"></span>
+        <img class="tire" src="{{ asset('art/llanta.svg') }}" alt="">
+        <img class="bottle" src="{{ asset('art/botella.svg') }}" alt="">
+      </div>
+      <h3>Vuelo</h3>
+      <p>Esquiva los residuos todo el tiempo que puedas. Arrastra el dedo o usa las flechas para volar. Desliza el botón Dash o pulsa Mayús con una dirección para impulsarte.</p>
+      <a href="{{ game_url }}">Jugar en Vuelo {{ icon('forward') }}</a>
+    </article>
+    <article>
+      <div class="scene route" aria-hidden="true">
+        <span class="sprite heron"></span>
+        <img class="island" src="{{ asset('art/islote.svg') }}" alt="">
+        <img class="island far" src="{{ asset('art/islote.svg') }}" alt="">
+        <img class="feather" src="{{ asset('art/pluma.svg') }}" alt="">
+        <img class="oil" src="{{ asset('art/aceite.svg') }}" alt="">
+      </div>
+      <h3>Plataformas</h3>
+      <p>Recoge todas las plumas y llega a la bandera en cada una de las tres rutas. Toca Saltar o pulsa Espacio para cruzar los islotes. Salta sobre los residuos y vence a La Mancha con las tres plumas de aro turquesa.</p>
+      <a href="{{ game_url }}#plataformas">Jugar en Plataformas {{ icon('forward') }}</a>
+    </article>
+  </div>
+</section>

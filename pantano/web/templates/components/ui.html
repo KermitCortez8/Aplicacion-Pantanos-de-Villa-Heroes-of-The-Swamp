@@ -1,0 +1,10 @@
+{%- macro icon(id) -%}
+<svg class="icon" aria-hidden="true"><use href="#i-{{ id }}"/></svg>
+{%- endmacro -%}
+{%- macro close() -%}
+<button class="close" aria-label="Cerrar" data-action="close">{{ icon('close') }}</button>
+{%- endmacro -%}
+
+{% macro play_link(url, label='Jugar ahora') -%}
+<a class="button play" href="{{ url }}">{{ icon('play') }}{{ label }}</a>
+{%- endmacro %}

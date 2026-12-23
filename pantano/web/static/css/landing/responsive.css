@@ -1,0 +1,46 @@
+@media (max-width: 920px) {
+  .wrap { width: 90%; }
+  .brand { font-size: 27px; gap: 7px; }
+  nav { gap: 22px; font-size: 15px; }
+  .refuge, .modes { gap: 4%; }
+  .refuge { grid-template-columns: 1fr 1fr; }
+  :root { font-size: 16px; }
+}
+@media (max-width: 760px) {
+  .bar { flex-wrap: wrap; min-height: 68px; gap: 0; }
+  .brand svg { width: 40px; }
+  nav { width: 100%; flex-wrap: wrap; gap: 8px 20px; }
+  #nav-toggle:not([hidden]) + nav {
+    position: absolute; left: 0; top: 100%; background: var(--night);
+    padding: 10px 5% 18px; flex-direction: column; align-items: flex-start;
+    box-shadow: 0 6px 0 #21142c70; gap: 5px;
+  }
+  .site-header:has([aria-expanded="true"]) { background: var(--night); }
+  .refuge, .modes { grid-template-columns: 1fr; gap: 35px; }
+  h3 { margin-top: 15px; }
+  .eyebrow { font-size: 13px; }
+  footer { font-size: 21px; }
+  .shoreline { justify-content: center; min-height: 66px; }
+  .shoreline span { display: none; }
+}
+@media (max-aspect-ratio: 1/1) {
+  h1 { width: min(96vw, 78svh); }
+  .flock { width: min(94vw, 70svh); margin-block: 3svh 5svh; }
+  .flock .heron { width: 42%; left: 29%; top: -8%; }
+  .flock .pelican { width: 29%; left: 0; top: 32%; }
+  .flock .duck { width: 28%; right: 0; top: 38%; }
+  .play { font-size: clamp(32px, 9vw, 46px); }
+}
+@media (max-height: 609px) and (orientation: landscape) {
+  .hero { height: max(380px, 100svh); padding-block: 62px 51px; }
+  .bar, .shoreline { min-height: 54px; }
+  .play { font-size: 27px; }
+  h1 { width: 80svh; }
+  .flock { width: 62svh; }
+  .shoreline { justify-content: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  .flock .sprite { animation: none; }
+  .button { transition: none; }
+}

@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "debugpy",
+      "request": "launch",
+      "name": "Juego web (Flask)",
+      "program": "${workspaceFolder}/app.py",
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "Running on (https?://[^ ]+)",
+        "uriFormat": "%s"
+      }
+    },
+    {
+      "type": "debugpy",
+      "request": "launch",
+      "name": "Juego de escritorio (Pygame)",
+      "program": "${workspaceFolder}/app.py",
+      "args": ["--escritorio"]
+    },
+    {
+      "type": "debugpy",
+      "request": "launch",
+      "name": "Regenerar HTML sin conexión en dist/",
+      "program": "${workspaceFolder}/app.py",
+      "args": ["--exportar"]
+    }
+  ]
+}

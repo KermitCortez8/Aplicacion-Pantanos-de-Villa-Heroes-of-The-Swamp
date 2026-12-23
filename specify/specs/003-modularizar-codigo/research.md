@@ -1,0 +1,5 @@
+# Referencias de la entrega 003
+
+- [ESLint, max-lines](https://eslint.org/docs/latest/rules/max-lines) permite configurar el máximo y el tratamiento de comentarios y líneas vacías. Elegimos 100 líneas físicas por archivo según el encargo. La cifra es una decisión del proyecto. La revisión de responsabilidades sigue siendo necesaria aunque un archivo cumpla el límite.
+- [MDN, módulos JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) y [mapas de importación](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) explican cómo separar exportaciones y resolver identificadores. El servidor genera el mapa con rutas HTTP o recursos incrustados para que también se pueda jugar sin conexión.
+- [Python, descubrimiento de pruebas](https://docs.python.org/3/library/unittest.html#test-discovery) permite ejecutar el control de tamaño junto con las pruebas existentes. Un solo contador cubre los distintos lenguajes y permite señalar todos los archivos que requieren cambios en una ejecución.

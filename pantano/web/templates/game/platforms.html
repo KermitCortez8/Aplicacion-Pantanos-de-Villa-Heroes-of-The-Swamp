@@ -1,0 +1,27 @@
+{% for key in ['red', 'nube', 'derrame', 'sierra', 'juncos', 'nubes'] %}
+<img hidden id="{{ key }}" src="{{ asset('art/' ~ key ~ '.svg') }}" alt="">
+{% endfor %}
+<img hidden id="islote" src="{{ asset('art/islote.svg') }}" alt="">
+<img hidden id="aceite" src="{{ asset('art/aceite.svg') }}" alt="">
+<img hidden id="meta" src="{{ asset('art/meta.svg') }}" alt="">
+<div id="route" class="box" role="status">
+  <span id="route-name"></span>
+  <img id="pluma" src="{{ asset('art/pluma.svg') }}" alt="Plumas">
+  <span id="feathers"></span>
+  <svg id="direction" role="img" viewBox="0 0 20 16"><path d="M0 6h11V1h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2h-2v-5H0z"/></svg>
+  <canvas id="trail" width="480" height="16" aria-hidden="true"></canvas>
+  <span id="tip"></span>
+  <span id="skill-badge"><kbd>X</kbd> <span id="skill-name"></span>
+    <span id="skill-state"></span>
+  </span>
+</div>
+<span id="aim" aria-hidden="true" hidden></span>
+<button id="dash-action" class="box" data-pad="dash" title="Mayús + dirección o desliza para apuntar">
+  <kbd>Mayús</kbd><span>Dash</span><span id="dash-meter"></span>
+</button>
+<div id="pad" role="group" aria-label="Controles de plataformas">
+  <button class="box" data-pad="a" aria-label="Izquierda">◀</button>
+  <button class="box" data-pad="d" aria-label="Derecha">▶</button>
+  <button class="box" id="skill-pad" data-pad="skill"></button>
+  <button class="box primary" data-pad="jump">Saltar</button>
+</div>

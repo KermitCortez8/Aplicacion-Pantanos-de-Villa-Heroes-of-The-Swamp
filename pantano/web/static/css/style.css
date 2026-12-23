@@ -1,0 +1,71 @@
+:root {
+  --ink: #15182c;
+  --cream: #fff7da;
+  --gold: #ffda55;
+  --panel: #20253f;
+  --unit: min(1dvh, 1.68vw, 10px);
+  --edge: clamp(14px, 3.8vmin, 42px);
+  color: var(--cream);
+  font-family: Jersey, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, p, fieldset, legend, button { margin: 0; padding: 0; border: 0; }
+body {
+  position: relative;
+  background: var(--ink);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body:not([data-state="menu"]), body:has(dialog[open]) { overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; }
+button:disabled { cursor: wait; }
+button:focus-visible, summary:focus-visible, input:focus-visible, .bird:has(:focus-visible) {
+  outline: 3px solid white; outline-offset: 5px;
+}
+.icon { width: 1em; height: 1em; fill: currentColor; shape-rendering: crispEdges; flex: none; }
+.symbols { position: absolute; }
+picture { position: fixed; inset: 0; z-index: -3; pointer-events: none; }
+#landscape, .lights, #field { position: fixed; inset: 0; width: 100%; height: 100%; }
+#landscape { object-fit: cover; z-index: -3; image-rendering: pixelated; }
+.lights { pointer-events: none; z-index: -2; overflow: hidden; }
+.lights::before, .lights::after {
+  content: ""; position: absolute; width: 4px; height: 4px; top: 0; left: 0;
+  box-shadow: 9vw 64vh #ffe686, 14vw 74vh #ffbe51, 23vw 80vh #ffed8b, 81vw 67vh #fff69f,
+    90vw 76vh #ffed65, 88vw 81vh #ffc162, 69vw 91vh #fffc88, 35vw 84vh #ffe85c,
+    95vw 54vh #fffa9f, 6vw 83vh #ffc534, 20vw 69vh #fff793, 72vw 75vh #ffe076;
+  animation: drift 5s infinite alternate ease-in-out;
+}
+.lights::after { margin: 6vh 0 0 3vw; animation-delay: -3s; }
+@keyframes drift { from { opacity: .08; transform: translateY(12px); } to { opacity: 1; transform: translate(5px,-16px); } }
+
+/* The outer step, inset highlight and lower lip are shared by all game controls. */
+.box, dialog {
+  --rim: #64627d;
+  --lip: #191c34;
+  --surface: #282d48;
+  --step: 4px;
+  display: flex; align-items: center; justify-content: center;
+  gap: .42em;
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 2px var(--rim), inset 0 -4px var(--lip),
+    0 2px 0 var(--step) #15182caa;
+  border-radius: 5px;
+  text-shadow: 0 2px var(--ink);
+  transition: transform .14s, filter .14s;
+  font-size: 24px;
+}
+button.box:active { transform: translateY(3px); }
+@media (hover:hover) {
+  button.box:hover, .bird:hover { filter: brightness(1.14); transform: translateY(-2px); }
+  button.box:active, .bird:active { transform: translateY(2px); }
+  .text-button:hover, footer button:hover, .close:hover, summary:hover { color: var(--gold); }
+}

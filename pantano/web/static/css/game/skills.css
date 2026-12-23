@@ -1,0 +1,42 @@
+.bird-skill { display: none; }
+[data-mode="platforms"] .bird-skill {
+  display: block; font-size: clamp(16px, 2.4 * var(--unit), 24px);
+  color: #99efda; margin-top: 2px; white-space: nowrap;
+}
+[data-mode="platforms"] .bird .portrait { max-height: 63%; }
+[data-mode="platforms"] .bird { padding-block: 4px 9px; }
+#skill-badge {
+  display: inline-flex; align-items: center; gap: .35em; color: #99efda;
+  border-left: 2px solid #82607a; padding-left: .5em; margin-left: .15em;
+}
+#skill-badge kbd {
+  font: inherit; line-height: 1; color: var(--ink);
+  background-color: #99efda; border-radius: 3px; padding-inline: .23em;
+}
+#skill-state { font-size: 0; }
+#skill-state::after { content: "◆"; font: 14px sans-serif; }
+#pad #skill-pad {
+  margin-left: auto; width: clamp(76px, 22vw, 136px);
+  font-size: clamp(20px, 5.6vw, 26px); color: #a0ffea; line-height: .85;
+  --rim: #97efdf; --surface: linear-gradient(#376377, #224359); --lip: #1e3047;
+}
+[data-skill="spent"] #skill-badge { color: #e2cbd5; }
+[data-skill="spent"] #skill-state::after { content: "◇"; }
+[data-skill="spent"] #pad #skill-pad, [data-skill="spent"] #skill-badge kbd {
+  filter: grayscale(1) brightness(.75);
+}
+[data-skill="armed"] #skill-badge { color: #9ff8f0; }
+[data-skill="armed"] #skill-state::after { content: "↓"; }
+[data-skill="active"] #skill-badge { color: var(--gold); }
+[data-skill="active"] #skill-state::after { content: "✦"; }
+[data-skill="active"] #pad #skill-pad { --rim: var(--gold); color: var(--gold); }
+@media (any-pointer: coarse), (max-width: 700px) {
+  #skill-badge kbd { display: none; }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  [data-mode="platforms"] .bird-skill { font-size: 15px; }
+  [data-mode="platforms"] .bird { padding-block: 3px 7px; }
+}
+@media (max-width: 360px) {
+  [data-mode="platforms"][data-state="playing"] #route { font-size: 18px; gap: .28em; padding-inline: 8px; }
+}

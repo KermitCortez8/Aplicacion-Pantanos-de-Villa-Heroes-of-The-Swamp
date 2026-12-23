@@ -1,0 +1,55 @@
+#aim {
+  position: fixed; z-index: 3; pointer-events: none;
+  width: 46px; height: 46px; border: 3px solid #99efda; border-radius: 50%;
+  background: #172139eb; box-shadow: 0 0 0 3px var(--ink);
+}
+#aim::before {
+  content: ""; position: absolute; inset: 8px 5px; background: #bafff2;
+  clip-path: polygon(0 37%, 55% 37%, 55% 0, 100% 50%, 55% 100%, 55% 63%, 0 63%);
+}
+#dash-action {
+  position: fixed; display: none; right: var(--edge); bottom: max(24px,env(safe-area-inset-bottom));
+  z-index: 2; padding: 8px 14px 14px; overflow: hidden; touch-action: none;
+  color: #a4fff4; --rim: #78dcd2; --lip: #1d2742; --surface: linear-gradient(#355b75,#22304f);
+}
+body[data-state="playing"]:is([data-mode="flight"],[data-ability="leap"]) #dash-action {
+  display: flex;
+}
+#dash-action kbd {
+  font: inherit; font-size: .82em; color: var(--ink); padding: 0 6px;
+  border-radius: 4px; background: #a4fff4;
+}
+#dash-meter {
+  position: absolute; bottom: 5px; left: 0; height: 4px; width: 100%;
+  background: #9ffff3; transform-origin: left;
+}
+#dash-action::before, [data-ability="leap"] #skill-pad::before {
+  content: ""; width: .92em; height: .86em; background-color: currentColor;
+  clip-path: polygon(50% 0,75% 26%,60% 26%,60% 40%,74% 40%,74% 25%,100% 50%,
+    74% 75%,74% 60%,60% 60%,60% 74%,75% 74%,50% 100%,25% 74%,40% 74%,40% 60%,
+    26% 60%,26% 75%,0 50%,26% 25%,26% 40%,40% 40%,40% 26%,25% 26%);
+}
+[data-ability="leap"] #pad #skill-pad { gap: .2em; filter: none; }
+[data-dash="spent"] #dash-action, [data-ability="leap"][data-dash="spent"] #pad #skill-pad {
+  filter: grayscale(.8) brightness(.72);
+}
+[data-dash="active"] #dash-action, [data-ability="leap"][data-dash="active"] #pad #skill-pad {
+  filter: brightness(1.4);
+}
+[data-ability="dash"] #pad #skill-pad {
+  color: #ffe79c; --surface: linear-gradient(#a7513f,#64303a); --rim: #ffbc63;
+}
+[data-ability="glide"] #pad #skill-pad {
+  color: #ebe1ff; --surface: linear-gradient(#8154ac,#503674); --rim: #e5bcff;
+}
+[data-mode="platforms"] .bird:nth-child(2) .bird-skill { color: #ffe79c; }
+[data-mode="platforms"] .bird:nth-child(3) .bird-skill { color: #e5bcff; }
+@media (any-pointer: coarse), (max-width: 700px) {
+  body[data-mode="platforms"][data-ability="leap"][data-state="playing"] #dash-action { display: none; }
+  #dash-action { min-height: 56px; right: 6vw; bottom: max(5dvh, 26px); }
+  #dash-action kbd { display: none; }
+  #skill-pad::before { flex-shrink: 0; }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  [data-mode="platforms"] .bird-skill { font-size: min(15px, 3.7dvh); }
+}

@@ -1,0 +1,91 @@
+<dialog id="help" aria-labelledby="help-title">
+    {{ close() }}
+    <h2 id="help-title">Cómo jugar</h2>
+    <div class="flight-help">
+    <p><b>Vuelo</b> Supera tu mejor tiempo. Un solo choque termina el intento.</p>
+    <div class="hazards">
+      {% for item in rules.hazards %}
+      <div>
+        <img id="{{ item.id }}" src="{{ asset('art/' ~ item.id ~ '.svg') }}" alt="{{ item.name }}">
+        <span>{{ item.at ~ ' s' if item.at else 'Inicio' }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <p>Cada nivel añade residuos y aumenta la velocidad. Las flechas rojas avisan por dónde llegan.</p>
+    <ul>
+      <li><b>Vuela</b> Arrastra el dedo o el ratón por el paisaje. También puedes usar las flechas o WASD.</li>
+      <li><b>Dash</b> Pulsa Mayús con una dirección o desliza el botón Dash. Al arrastrar verás la trayectoria. Vuelve al centro antes de soltar para cancelar. Los residuos pueden golpearte durante el impulso.</li>
+      <li><b>Pausa</b> Pulsa Esc o el botón de pausa.</li>
+    </ul>
+    </div>
+    <div class="platform-help">
+      <p>Recoge las plumas y llega a cada bandera. Intenta completar las tres rutas en el menor tiempo posible.</p>
+      <ul>
+        <li><b>Avanza</b> con las flechas o A y D. Sigue la flecha hacia las plumas que faltan.</li>
+        <li><b>Salta</b> con Espacio o Saltar. Los islotes con franjas naranjas tiemblan y se hunden en 1,1 s.</li>
+        <li class="power"><b>Garza</b> Vuelve a saltar en el aire. Usa Mayús y una dirección o desliza Dash para apuntar. Vuelve al centro para cancelar.</li>
+        <li class="power"><b>Pato</b> Pulsa X o Dash para impulsarte horizontalmente sin perder el ascenso.</li>
+        <li class="power"><b>Pelícano</b> Pulsa C o Planeo durante el salto. El planeo empieza al descender. Pulsa C otra vez o toca Bajar para aterrizar antes.</li>
+        <li><b>Residuos</b> Salta sobre bolsas, botellas y redes. Las nubes verdes te frenan.</li>
+        <li><b>La Mancha</b> Salta los chorros al ver la línea amarilla. Las tres plumas con aro turquesa la debilitan.</li>
+        <li><b>{{ rules.platforms.lives }} corazones para toda la ruta.</b> Cada golpe o caída al agua cuesta uno. Si te quedan vidas, vuelves al último islote estable con tus plumas y protección temporal.</li>
+        <li><b>Pausa</b> con Esc o el botón de pausa.</li>
+      </ul>
+    </div>
+    <button class="box primary" data-action="close">Entendido</button>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    {{ close() }}
+    <h2 id="guide-title">Guía de aves</h2>
+    {% for bird in rules.birds %}
+    <section class="species">
+      <canvas class="portrait" width="256" height="224" data-bird="{{ loop.index0 }}"></canvas>
+      <div><h3>{{ bird.title }}</h3><p>{{ bird.fact }}</p></div>
+    </section>
+    {% endfor %}
+    <details {{ 'open' if about }}>
+      <summary>Sobre el juego</summary>
+      <p>Somos el equipo de <em>The Heroes of the Swamp</em>. Creamos esta aventura inspirada en los Pantanos de Villa, en Lima, para acercarte a las aves y al cuidado de los humedales.</p>
+      <p>Si visitas un humedal, observa a las aves a distancia y lleva tus residuos contigo.</p>
+    </details>
+  </dialog>
+  <dialog id="scores" aria-labelledby="scores-title">
+    {{ close() }}
+    <div class="medal">{{ icon('trophy') }}</div>
+    <h2 id="scores-title">Puntajes</h2>
+    <p id="score-note"></p>
+    <ol id="ranking"></ol>
+    <button id="clear" class="text-button" data-action="clear">Borrar puntajes</button>
+    <div id="confirm" hidden>
+      <p>¿Borrar la lista de puntajes? Tu récord se conservará.</p>
+      <div class="secondary">
+        <button class="box" data-action="cancel">Cancelar</button>
+        <button class="box" data-action="delete">Sí, borrar</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="paused" aria-labelledby="paused-title">
+    <h2 id="paused-title">En pausa</h2>
+    <div class="result"><strong id="paused-time"></strong><span>Tiempo de juego</span></div>
+    <p id="reminder"></p>
+    <button class="box primary" data-action="resume">{{ icon('play') }}Continuar</button>
+    <button class="text-button" data-action="menu">Volver al menú</button>
+  </dialog>
+  <dialog id="over" aria-labelledby="over-title">
+    <div class="victory" aria-hidden="true">
+      {% for i in range(3) %}<img src="{{ asset('art/pluma.svg') }}" alt="">{% endfor %}
+    </div>
+    <img class="broken-heart" src="{{ asset('art/derrota.svg') }}" alt="">
+    <h2 id="over-title">Fin del vuelo</h2>
+    <div class="result"><strong id="final-time"></strong><span id="message"></span></div>
+    <form id="entry">
+      <label for="name">Guarda tu puntaje</label>
+      <div>
+        <input id="name" maxlength="12" required placeholder="Tu nombre" autocomplete="off" pattern=".*\S.*">
+        <button class="box" type="submit">Guardar</button>
+      </div>
+    </form>
+    <p id="saved" role="status"></p>
+    <button class="box primary" data-action="start" autofocus>{{ icon('play') }}Reintentar</button>
+    <button class="text-button" data-action="menu">Volver al menú</button>
+  </dialog>

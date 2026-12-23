@@ -1,0 +1,29 @@
+[
+  {
+    "file": "bandada.jpg",
+    "title": "Aves en Pantanos",
+    "alt": "Una bandada sobre el humedal iluminado por el sol, con los cerros al fondo.",
+    "author": "Techylm",
+    "source": "https://commons.wikimedia.org/wiki/File:Aves_en_Pantanos.jpg",
+    "width": 960,
+    "height": 640
+  },
+  {
+    "file": "garzas.jpg",
+    "title": "Garzas en Chorrillos",
+    "alt": "Tres garzas blancas entre las hojas largas de la orilla.",
+    "author": "Josue Hermoza",
+    "source": "https://commons.wikimedia.org/wiki/File:Egretta_thula,_Villa_Wetlands,_Chorrillos,_Peru_01.jpg",
+    "width": 960,
+    "height": 640
+  },
+  {
+    "file": "genesis.jpg",
+    "title": "Laguna Génesis, armonía y calma",
+    "alt": "Totora reflejada en el agua tranquila de la laguna Génesis.",
+    "author": "DamarisTS",
+    "source": "https://commons.wikimedia.org/wiki/File:Laguna_G%C3%A9nesis,_armon%C3%ADa_y_calma.jpg",
+    "width": 960,
+    "height": 540
+  }
+]

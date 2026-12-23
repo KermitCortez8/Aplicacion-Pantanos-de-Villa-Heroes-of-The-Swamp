@@ -1,0 +1,62 @@
+{% from 'components/ui.html' import icon, play_link %}
+<!doctype html>
+<html lang="es">
+<head>
+  {% set title = "Pantanos de Villa" %}
+  {% include 'components/head.html' %}
+  <meta name="description" content="Vuela entre residuos o salta entre islotes para reunir plumas en este juego inspirado en los Pantanos de Villa, Lima.">
+  <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/landing/hero.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/landing/content.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/landing/responsive.css') }}">
+  <style>.sprite { background-image: url("{{ asset('art/aves.png') }}"); }</style>
+</head>
+<body id="inicio">
+  {% include 'components/icons.html' %}
+  <a class="skip" href="#principal">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a href="#inicio" class="brand">{% include 'components/marsh.html' %}Pantanos de Villa</a>
+      <button type="button" id="nav-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Menú" hidden>{{ icon('menu') }}</button>
+      <nav id="navigation" aria-label="Principal">
+        <a href="#como-jugar">Cómo jugar</a>
+        <a href="#refugio">El refugio</a>
+        <a class="guide" href="{{ guide_url }}">{{ icon('book') }}Guía de aves</a>
+      </nav>
+    </div>
+  </header>
+  <main id="principal">
+    <section class="hero" aria-label="El juego">
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" srcset="{{ asset('art/pantanos-vertical.png') }}">
+        <img class="scenery" src="{{ asset('art/pantanos.png') }}" alt="" fetchpriority="high">
+      </picture>
+      <h1><img src="{{ asset('art/titulo.svg') }}" width="1184" height="368" alt="Héroes del Pantano"></h1>
+      <div class="flock" aria-hidden="true">
+        <span class="sprite pelican"></span><span class="sprite heron"></span><span class="sprite duck"></span>
+      </div>
+      {{ play_link(game_url) }}
+      <div class="wrap shoreline">
+        <span>{{ icon('pin') }}Chorrillos, Lima · Perú</span>
+        <a href="#como-jugar">Descubre el juego {{ icon('forward') }}</a>
+      </div>
+    </section>
+    {% include 'components/how.html' %}
+    <section class="wrap refuge" id="refugio" aria-labelledby="refuge-title">
+      <div class="copy">
+        <p class="eyebrow">{{ icon('pin') }}Chorrillos, Lima · Perú</p>
+        <h2 id="refuge-title">Pantanos de Villa</h2>
+        <p>Al sur de Lima, entre lagunas y totorales, las aves que viven aquí todo el año reciben a las que hacen una parada en su viaje migratorio.</p>
+        <p>Este humedal inspiró los paisajes del juego. El Refugio de Vida Silvestre Los Pantanos de Villa protege 263,27 hectáreas y forma parte de la lista de sitios Ramsar.</p>
+        <div class="sources">
+          <a href="https://www.gob.pe/institucion/sernanp/informes-publicaciones/1833908-refugio-de-vida-silvestre-lospantanos-de-villa">Ficha del SERNANP {{ icon('external') }}</a>
+          <a href="https://rsis.ramsar.org/ris/884">Sitio Ramsar 884 {{ icon('external') }}</a>
+        </div>
+      </div>
+      {% include 'components/gallery.html' %}
+    </section>
+  </main>
+  <footer><div class="wrap bar"><span>Héroes del Pantano</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+  <script type="module" src="{{ asset('js/landing.js') }}"></script>
+</body>
+</html>

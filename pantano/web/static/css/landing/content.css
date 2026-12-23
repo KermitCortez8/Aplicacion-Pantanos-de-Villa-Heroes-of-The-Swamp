@@ -1,0 +1,43 @@
+.refuge, .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; }
+.refuge, .steps { padding-block: clamp(54px,6.3vw,92px); }
+.refuge { grid-template-columns: .86fr 1.14fr; align-items: center; border-top: 2px solid #dcd5ba; }
+.eyebrow {
+  font: 700 14px/1.2 system-ui,sans-serif; letter-spacing: .1em;
+  gap: .6em; text-transform: uppercase; color: var(--lagoon);
+}
+.eyebrow .icon { font-size: 24px; }
+h2 { font: clamp(48px, 5.6vw, 78px)/.96 var(--display); margin: 9px 0 26px; }
+h3 { font: 44px/1 var(--display); margin: 20px 0 8px; }
+.copy > p + p { margin-top: 14px; }
+.sources { gap: 0 25px; flex-wrap: wrap; margin-top: 18px; }
+.sources a, article a { width: fit-content; color: var(--lagoon); gap: 9px; font: 26px/1.1 var(--display); min-height: 46px; }
+.sources .icon, article a .icon { font-size: .68em; }
+main a:not(.play):hover, figcaption a { text-decoration: underline; text-underline-offset: 4px; }
+.gallery { position: relative; min-width: 0; }
+figure + figure { margin-top: 1rem; }
+figure[hidden] + figure { margin-top: 0; }
+figure img { width: 100%; aspect-ratio: 1.5; object-fit: cover; }
+figcaption { margin-top: 14px; font-size: 13px; color: #495956; line-height: 1.55; }
+.photo-controls {
+  position: absolute; top: 12px; right: 12px; gap: 6px;
+  background: #162537eb; color: var(--cream); font: 23px/1 var(--display);
+}
+.photo-controls button { width: 46px; height: 46px; justify-content: center; color: var(--gold); }
+.photo-controls button:hover { color: white; }
+article { display: flex; flex-direction: column; }
+article p { margin-bottom: 10px; flex: 1; }
+.scene {
+  position: relative; aspect-ratio: 2.16; overflow: hidden;
+  background: #eb975e var(--vista, none) center 45% / 138% auto;
+  clip-path: polygon(0 8px,8px 8px,8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,0 100%);
+}
+.scene > * { position: absolute; filter: drop-shadow(0 4px 0 #2b183944); }
+.scene .duck { width: 28%; left: 26%; top: 8%; }
+.tire { width: 17%; right: 11%; top: 10%; }
+.bottle { width: 15%; left: 58%; bottom: 9%; transform: rotate(28deg); }
+.route { background-position: left 63%; }
+.route .heron { width: 22%; left: 16%; bottom: 27%; }
+.island { width: 42%; left: -5%; top: 73%; }
+.far { left: 58%; top: 52%; }
+.feather { width: 9%; left: 48%; top: 19%; }
+.oil { width: 15%; left: 73%; bottom: 46%; }
